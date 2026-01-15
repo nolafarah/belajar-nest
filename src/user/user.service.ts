@@ -1,15 +1,26 @@
 import { Injectable } from '@nestjs/common';
 import { CreateUserDto } from './dto/create-user.dto';
 import { UpdateUserDto } from './dto/update-user.dto';
+import { User } from './entities/user.entity';
+import { InjectModel } from '@nestjs/sequelize';
 
 @Injectable()
 export class UserService {
+  constructor(
+    @InjectModel(User)
+        private user: typeof User,
+  ) {}
+  
   async create(createUserDto: CreateUserDto) {
-    return 'This action adds a new user';
+    const user = await this.user.create(createUserDto as any);
+    return user;
   }
 
   async findAll() {
-    return `This action returns all user`;
+    return { 
+      message: 'This action returns all users',
+      data: [{ id: 1, name: 'John Doe' }, { id: 2, name: 'Jane Smith'}]
+    };
   }
 
   async findOne(id: number) {

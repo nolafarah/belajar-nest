@@ -3,11 +3,11 @@ import { confEnv } from './config.env';
 
 const mysql = SequelizeModule.forRoot({
     dialect: 'mysql',
-    host: confEnv.MYSQLHOST,
-    port: parseInt(confEnv.MYSQLPORT),
-    username: confEnv.MYSQLUSERNAME,
-    password: confEnv.MYSQLPASSWORD,
-    database: confEnv.MYSQLNAME,
+    host: 'localhost',
+    port: 3307,
+    username: 'root',
+    password: '',
+    database: 'belajar-nest',
     autoLoadModels: true,
     synchronize: false
 });
